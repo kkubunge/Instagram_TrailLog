@@ -31,6 +31,11 @@
   - **`media_publish` 특수 제어**: `FINISHED` 후 `3.0초` 대기 → `max_retries=0` 호출 → 실패 시 `4.0초` 대기 후 최근 5개 피드(15분 이내, 코스명/첫줄 36자 일치) 역조회해 이미 게시되었으면 자가 복구 성공 처리 → 미게시일 때만 `(12, 25, 45)초` 대기 후 재시도.
 - **Meta 제약**: 캐러셀 최대 `10`장, 캡션 최대 `2,200`자, RGB JPEG(`quality=92`) 필수(PNG 거부).
 
+### 1.5 Slack Web API 및 `Slack_AutoBot` 연동 계약
+- **로컬 실행 보고 (`main.py` `notify_slack_published()`)**: `GITHUB_ACTIONS=true`일 때는 중복 알림 방지를 위해 생략하고, 로컬 수동 발행 시에만 Slack DM 본문(`thread_ts` 미전송)으로 게시 결과를 보고.
+- **클라우드 실행 로그 캡처 (`auto_publish.yml`)**: `set -o pipefail` + `python main.py "${ARGS[@]}" 2>&1 | tee /tmp/traillog_run.log`로 표준에러(traceback)까지 캡처해 실패 시 Slack 보고서에 실제 원인을 포함(커밋 `a58293f`).
+- **`Slack_AutoBot` 원격 연동**: 한글 별칭(`!실행 인스타`, `!실행 트레일로그 드라이런`), `inputs.slack_channel_id` 자동 주입, 매일 19:30 KST 워치독의 `published_history.json` 당일 목표 5건 미달 감지 연동.
+
 ## 2. 데이터 구조 · 상태 저장 스키마
 - **`published_history.json`**:
   ```json

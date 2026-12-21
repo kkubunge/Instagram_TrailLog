@@ -30,6 +30,7 @@
 4. **Actions Pretendard 압축 해제 경로 유지** (커밋 `62aec1c`): ZIP 내 `public/static/alternative/*.ttf`를 `unzip -o -j`로 `fonts/`에 평탄화 추출해야 함.
 5. **테스트 시 `--dry-run` / `--dry-run-publish` 필수 사용**: 실제 게시 시 API 삭제 불가.
 6. **슬라이드 파일명 2자리 제로패딩(`slide_01_`~`slide_10_`) 유지**: 사전순 정렬로 캐러셀 순서가 결정됨.
+7. **`auto_publish.yml` 표준에러 캡처(`2>&1 | tee /tmp/traillog_run.log`) 및 `GITHUB_ACTIONS=true` 로컬 중복 알림 방지 유지**: 실패 원인 누락 및 성공 알림 2중 발송 방지.
 
 ## 3. 해결된 트러블슈팅 이력
 
@@ -39,3 +40,4 @@
 | Meta `code=4` / `subcode=2207051` (`a58293f`) | `FINISHED` 직후 게시 호출 Rate Limit/불일치 | 3초 쿨다운 + 최근 피드 역조회 자가 복구 + 백오프 재시도 |
 | GitHub Actions 폰트 미발견 (`62aec1c`) | Pretendard ZIP 하위 경로 불일치 | `public/static/alternative/*.ttf`를 `fonts/`로 평탄화 추출 |
 | `_Doc/` 매뉴얼 5장 구버전 설명 잔존 | GitHub `schedule` 기준 과거 문서 | 실제 운영은 Cloudflare Workers Cron + `workflow_dispatch` (`README.md`, `auto_publish.yml`) |
+| 공개 저장소 `README.md` 내 계정/DM ID 노출 | 초기 문서 작성 시 예시로 실ID 기재 | 2026-12-21 `178414xxxxxxxxxxx` / `D0XXXXXXXXX`로 익명화 마스킹 완료 |

@@ -21,6 +21,7 @@ API 데이터를 분석해 **숲·산 코스는 `forest`(아웃도어 포레스�
 - `published_history.json`: 중복 게시 방지 및 일일 상한 집계용 게시 완료 코스 이력
 - `main.py`: 생성·미리보기·자동 업로드·노선 순환·일일 상한 통합 CLI 진입점
 - `.github/workflows/auto_publish.yml`: GitHub Actions 클라우드 무인 자동 발행 워크플로우
+- `AGENTS.md`, `docs/handoff/`: AI 에이전트 규칙 및 인수인계 문서 4종 (`01`~`04`)
 
 ---
 
@@ -37,10 +38,10 @@ API 데이터를 분석해 **숲·산 코스는 `forest`(아웃도어 포레스�
 1. 저장소 **Settings → Secrets and variables → Actions → New repository secret**에서 아래 시크릿을 등록합니다.
    - `DURUNUBI_API_KEY`: 공공데이터포털 두루누비(및 KorService2) 인증키
    - `GEMINI_API_KEY`: Gemini API 키 (미설정 시 규칙 기반 폴백)
-   - `IG_USER_ID`: 인스타그램 비즈니스 계정 ID (`17841426808330372`)
+   - `IG_USER_ID`: 인스타그램 비즈니스 계정 ID (예: `178414xxxxxxxxxxx`)
    - `IG_ACCESS_TOKEN`: Meta Graph API 액세스 토큰 (`instagram_content_publish` 권한 포함)
    - `SLACK_BOT_TOKEN`: *(선택)* 실행 완료/실패 자동 보고용 Slack Bot Token (`xoxb-...`)
-   - `SLACK_REPORT_CHANNEL_ID`: *(선택)* 정기 Cron 및 수동 실행 시 기본 Slack 보고 채널 또는 DM ID (예: `D0CL64CQGJY`)
+   - `SLACK_REPORT_CHANNEL_ID`: *(선택)* 정기 Cron 및 수동 실행 시 기본 Slack 보고 채널 또는 DM ID (예: `D0XXXXXXXXX`)
 2. 실행이 완료되면 새로 게시된 코스명, 스타일(`forest`/`ocean`), 슬라이드 수, 인스타그램 게시물 링크가 Slack으로 자동 보고됩니다.
 3. 저장소 **Actions → Auto Publish TrailLog Carousel → Run workflow**에서 `dry_run: true`로 1회 수동 테스트해 정상 동작을 확인합니다.
 
